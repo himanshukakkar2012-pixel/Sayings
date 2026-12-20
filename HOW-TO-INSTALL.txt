@@ -1,0 +1,23 @@
+SAYINGS VAULT: HOW TO INSTALL IT AS AN APP
+
+Do this once. After that, the app works without internet or a Claude sign-in.
+
+1. Unzip this folder. Upload these 6 files (not the folder itself):
+   index.html, phrases.json, manifest.webmanifest, sw.js, icon-192.png, icon-512.png
+   (this HOW-TO file is optional)
+
+2. Free hosting with GitHub Pages (works from a phone browser or a computer):
+   a. Go to github.com and create a free account.
+   b. Tap "+" then "New repository". Name it "sayings", choose Public, then tap Create repository.
+   c. Tap "uploading an existing file", select all the files, then tap "Commit changes".
+   d. Go to Settings, then Pages. Under "Branch", choose "main" and "/ (root)", then Save.
+   e. Wait 1 to 2 minutes. Your app address will be:
+      https://YOUR-USERNAME.github.io/sayings/
+
+3. On your Android phone, open that address in Chrome.
+   Tap the "Install app" button at the top of the page, or tap the Chrome menu (three dots) and then "Install app" or "Add to Home screen".
+
+Done. Sayings vault now has its own icon and opens like a normal app, even offline.
+
+Note: the site is public, but it holds only the sayings. Your saved list stays on your phone.
+Updating later: replace phrases.json (and index.html if it changed), and change "sv-v1" in sw.js to "sv-v2" so phones pick up the new version.

@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sayings vault</title>
+<meta name="theme-color" content="#ffb81c">
+<meta name="description" content="1,500+ idioms, proverbs, slang and sayings from around the world, all in English.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#18140c;--mute:#5d5547;--line:#e8e1d2;--band:#ffb81c;--bink:#18140c;--acc:#1f3fc4;--accink:#fff;--chip:#f5f0e5;--card:#fff;--ok:#127a3d;--bad:#b3261e;--fs:1}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#13110d;--ink:#f3ece0;--mute:#b2a891;--line:#2f2a20;--band:#2b2109;--bink:#ffe1a0;--acc:#9fb3ff;--accink:#0d1330;--chip:#221e16;--card:#1a1712;--ok:#6fd897;--bad:#ff8a80}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#13110d;--ink:#f3ece0;--mute:#b2a891;--line:#2f2a20;--band:#2b2109;--bink:#ffe1a0;--acc:#9fb3ff;--accink:#0d1330;--chip:#221e16;--card:#1a1712;--ok:#6fd897;--bad:#ff8a80}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:140px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.serif{font-family:Fraunces,Georgia,serif}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:var(--bink)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:18px}
+.top h1{font:700 clamp(30px,6vw,44px)/1.05 Fraunces,Georgia,serif;margin:0}
+.top p{margin:2px 0 0;font-size:14px;opacity:.85}
+.aa{border:1.5px solid currentColor;background:transparent;border-radius:999px;min-width:44px;height:44px;font-weight:700}
+nav{display:flex;gap:6px;overflow-x:auto;padding:14px 0 0;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;color:inherit;font-weight:600;padding:10px 14px;border-radius:12px 12px 0 0;font-size:15px}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
+.day{padding:22px 0 26px;display:grid;gap:10px;position:relative}
+@media(min-width:820px){.day::after{content:"\201C";position:absolute;right:2%;top:-40px;font:700 380px/1 Fraunces,Georgia,serif;opacity:.16;pointer-events:none}}
+.day small{font-weight:600;font-size:13px;opacity:.8}
+.day blockquote{margin:0;font:600 clamp(28px,5.4vw,50px)/1.08 Fraunces,Georgia,serif;letter-spacing:-.01em;cursor:pointer;max-width:22ch}
+.day .m{font-size:17px;max-width:60ch;margin:0}
+.day .o{font-size:14px;opacity:.8;margin:0}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid currentColor;background:transparent;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.btn.solid{background:var(--bink);color:var(--band);border-color:var(--bink)}
+.btn svg{width:18px;height:18px}
+</style>
+<header>
+ <div class="wrap">
+  <div class="top">
+   <div><h1>Sayings vault</h1><p id="tally">Loading sayings…</p></div>
+   <div class="row"><button class="aa" id="inst" hidden style="padding:0 14px">Install app</button><button class="aa" id="aa" aria-label="Change text size" title="Text size">Aa</button></div>
+  </div>
+  <section class="day" id="day" aria-label="Saying of the day">
+   <small>Saying of the day</small>
+   <blockquote id="dayT" title="Tap to copy">Opening the vault…</blockquote>
+   <p class="m" id="dayM"></p>
+   <p class="o" id="dayO"></p>
+   <div class="row">
+    <button class="btn solid" id="dayCopy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copy</button>
+    <button class="btn" id="daySave">Save</button>
+    <button class="btn" id="dayNext">Another one</button>
+   </div>
+  </section>
+  <nav id="nav" aria-label="Sections">
+   <a href="#browse">Browse</a><a href="#moods">Moods</a><a href="#uses">Use it for</a><a href="#world">Around the world</a><a href="#saved">Saved</a><a href="#quiz">Quiz</a>
+  </nav>
+ </div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}
+.sr{display:flex;gap:8px}
+.sr input{flex:1;height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--chip);padding:0 14px;font-size:16px}
+.ib{height:48px;min-width:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font-weight:600;padding:0 14px;display:inline-flex;align-items:center;gap:6px}
+.ib b{background:var(--acc);color:var(--accink);border-radius:999px;font-size:12px;padding:1px 7px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-top:10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:38px;padding:0 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--chip);font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+.chip i{font-style:normal;opacity:.7;font-size:12px}
+.chip.x::after{content:"×";font-size:17px;line-height:1}
+.sep{flex:none;width:1px;background:var(--line);margin:4px 2px}
+.info{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 0 6px;color:var(--mute);font-size:14px}
+.info>.row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.info>.row>*{flex:none}
+.info select{height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);padding:0 8px;font-size:15px}
+.info label{display:inline-flex;align-items:center;gap:6px}
+</style>
+<div class="bar" id="bar">
+ <div class="wrap">
+  <div class="sr">
+   <input id="q" type="search" placeholder="Search sayings, meanings, origins…" aria-label="Search" autocomplete="off">
+   <button class="ib" id="openF" aria-label="Open filters">Filters <b id="fN" hidden>0</b></button>
+   <button class="ib" id="rand" title="Surprise me" aria-label="Surprise me">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button>
+  </div>
+  <div class="chips" id="quick"></div>
+  <div class="chips" id="active" hidden></div>
+ </div>
+</div>
+
+<style>
+main{padding-bottom:80px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px 16px 10px;display:flex;flex-direction:column;gap:6px}
+.say{all:unset;cursor:pointer;font:600 calc(21px*var(--fs))/1.22 Fraunces,Georgia,serif;letter-spacing:-.005em}
+.say:hover{color:var(--acc)}
+.say:focus-visible{outline:3px solid var(--acc);border-radius:6px}
+.mean{margin:0;font-size:calc(15.5px*var(--fs));color:var(--ink)}
+.meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:var(--mute)}
+.meta span+span::before{content:"·";margin-right:10px}
+.acts{display:flex;gap:2px;margin-top:auto;padding-top:4px;margin-left:-8px}
+.acts button{background:none;border:0;min-height:44px;min-width:44px;padding:0 10px;border-radius:10px;font-size:14px;font-weight:600;color:var(--mute);display:inline-flex;align-items:center;gap:6px}
+.acts button:hover{background:var(--chip);color:var(--ink)}
+.acts svg{width:18px;height:18px}
+.acts .on{color:var(--acc)}
+.acts .on svg{fill:currentColor}
+.compact .mean,.compact .meta{display:none}
+.compact .card{padding-bottom:4px}
+.more{display:flex;justify-content:center;padding:24px 0}
+.empty{padding:50px 0;text-align:center;color:var(--mute)}
+.empty b{display:block;font:600 24px/1.2 Fraunces,Georgia,serif;color:var(--ink);margin-bottom:6px}
+.h2{font:700 clamp(26px,4vw,36px)/1.1 Fraunces,Georgia,serif;margin:24px 0 4px}
+.lede{margin:0 0 16px;color:var(--mute);max-width:62ch}
+.btn2{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:600}
+.btn2.pri{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+</style>
+<main class="wrap" id="main">
+ <section id="v-browse">
+  <div class="info"><span id="cnt">Loading…</span>
+   <span class="row">
+    <label>Sort <select id="sort"><option value="mix">Mixed</option><option value="best">Best match</option><option value="az">A to Z</option><option value="za">Z to A</option><option value="short">Shortest</option><option value="long">Longest</option><option value="region">By region</option><option value="rand">Shuffle</option></select></label>
+    <label>Tap copies <select id="fmt"><option value="t">Saying</option><option value="tm">Saying + meaning</option><option value="to">Saying + origin</option><option value="all">Everything</option></select></label>
+    <button class="btn2" id="compact" aria-pressed="false">Compact</button>
+   </span>
+  </div>
+  <div class="list" id="list"></div>
+  <div class="more"><button class="btn2" id="moreB" hidden>Show more</button></div>
+ </section>
+ <section id="v-moods" hidden>
+  <h2 class="h2">How are you feeling?</h2>
+  <p class="lede">Pick a feeling to see sayings that fit it. Combine with any other filter afterwards.</p>
+  <div class="tiles" id="moodT"></div>
+ </section>
+ <section id="v-uses" hidden>
+  <h2 class="h2">Use it for</h2>
+  <p class="lede">Ready-made sets for the moment you're writing for.</p>
+  <div class="tiles" id="useT"></div>
+ </section>
+ <section id="v-world" hidden>
+  <h2 class="h2">Same idea, around the world</h2>
+  <p class="lede">Different cultures often reach the same wisdom in their own words. Tap any saying for details.</p>
+  <div class="world" id="worldL"></div>
+ </section>
+ <section id="v-saved" hidden>
+  <h2 class="h2">Saved</h2>
+  <p class="lede">Your saved sayings live on this device. Copy them all to keep them anywhere.</p>
+  <div class="row" style="margin-bottom:14px"><button class="btn2 pri" id="copyAll">Copy all saved</button><button class="btn2" id="clearAll">Clear list</button></div>
+  <div class="list" id="savedL"></div>
+ </section>
+ <section id="v-quiz" hidden>
+  <h2 class="h2">What does it mean?</h2>
+  <p class="lede">Pick the right meaning. Great for learning slang, idioms and proverbs from other cultures.</p>
+  <div class="row" id="quizK" style="margin-bottom:14px"></div>
+  <div class="quiz" id="quizBox"></div>
+ </section>
+</main>
+
+<style>
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;border-radius:18px;padding:16px;min-height:120px;display:flex;flex-direction:column;gap:6px;background:var(--chip);border:1.5px solid var(--line)}
+.tile:hover{border-color:var(--acc)}
+.tile:focus-visible{outline:3px solid var(--acc)}
+.tile b{font:700 22px/1.1 Fraunces,Georgia,serif}
+.tile span{font-size:13px;color:var(--mute)}
+.tile em{font-style:normal;font-size:14px;margin-top:auto}
+.tile.hot{background:var(--band);color:var(--bink);border-color:transparent}
+.tile.hot span{color:inherit;opacity:.8}
+.world{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:12px}
+.wc{border:1.5px solid var(--line);border-radius:18px;padding:16px;background:var(--card)}
+.wc h3{margin:0 0 10px;font:700 19px/1.2 Fraunces,Georgia,serif}
+.wc ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.wc li button{all:unset;cursor:pointer;display:block}
+.wc li button:hover q{color:var(--acc)}
+.wc q{quotes:none;font-weight:600}
+.wc small{display:block;color:var(--mute);font-size:13px}
+.quiz{border:1.5px solid var(--line);border-radius:20px;padding:20px;background:var(--card);max-width:760px}
+.quiz .qt{font:600 clamp(24px,4vw,34px)/1.15 Fraunces,Georgia,serif;margin:4px 0 4px}
+.quiz .qo{color:var(--mute);font-size:14px;margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;min-height:52px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--chip);font-size:16px}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.score{display:flex;gap:16px;font-size:14px;color:var(--mute);margin-top:14px;align-items:center;flex-wrap:wrap}
+.score b{color:var(--ink);font-size:18px}
+</style>
+
+<style>
+dialog{max-width:100%;border:0;padding:0;background:var(--bg);color:var(--ink);width:min(720px,100%);max-height:88vh;border-radius:22px 22px 0 0;margin:auto auto 0;overflow:hidden}
+@media(min-width:760px){dialog{border-radius:22px;margin:auto}}
+dialog::backdrop{background:rgb(0 0 0/.45)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.dh h2{margin:0;font:700 22px/1.1 Fraunces,Georgia,serif}
+.db{padding:6px 18px 18px;overflow-y:auto;max-height:calc(88vh - 140px)}
+.df{display:flex;gap:8px;justify-content:space-between;padding:12px 18px;border-top:1px solid var(--line);flex-wrap:wrap}
+.close{background:none;border:0;min-width:44px;min-height:44px;font-size:26px;line-height:1;border-radius:10px}
+.fg h3{font-size:14px;font-weight:700;margin:18px 0 8px;color:var(--mute)}
+.fg .wrapc{display:flex;flex-wrap:wrap;gap:6px}
+.rg{font-size:13px;font-weight:700;margin:12px 0 6px;display:flex;align-items:center;gap:8px}
+.rg button{background:none;border:0;color:var(--acc);font-weight:600;font-size:13px;min-height:32px;padding:0 4px}
+.dt{font:600 clamp(26px,5vw,36px)/1.12 Fraunces,Georgia,serif;margin:14px 0 8px}
+.dm{font-size:18px;margin:0 0 10px}
+.dx{margin:0 0 10px;padding:10px 14px;border-radius:12px;background:var(--chip);font-style:italic}
+.ds{font-size:14px;color:var(--mute);margin:0 0 12px}
+.cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.cg button{min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:14px;padding:6px 10px}
+.cg button:first-child{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+.sib{margin-top:14px}
+.sib h3{font-size:14px;color:var(--mute);margin:0 0 8px}
+.sib button{all:unset;cursor:pointer;display:block;padding:8px 0;border-top:1px solid var(--line);width:100%}
+.sib button:hover b{color:var(--acc)}
+.sib small{display:block;color:var(--mute);font-size:13px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;font-size:15px;max-width:min(92vw,480px);transition:.2s;z-index:50;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<dialog id="fd" aria-labelledby="fdT">
+ <div class="dh"><h2 id="fdT">Filters</h2><button class="close" data-close aria-label="Close">×</button></div>
+ <div class="db fg" id="fBody"></div>
+ <div class="df"><button class="btn2" id="fClear">Clear all</button><button class="btn2 pri" id="fApply">Show results</button></div>
+</dialog>
+<dialog id="dd" aria-labelledby="ddT">
+ <div class="dh"><h2 id="ddT">Saying</h2><button class="close" data-close aria-label="Close">×</button></div>
+ <div class="db" id="dBody"></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const META={"reg": {"en": ["English", "English-speaking"], "uk": ["British", "English-speaking"], "us": ["American", "English-speaking"], "ie": ["Irish", "English-speaking"], "sc": ["Scottish", "English-speaking"], "wales": ["Welsh", "English-speaking"], "ca": ["Canadian", "English-speaking"], "net": ["Internet & pop culture", "Global"], "in": ["Indian (Hindi & regional)", "South Asia"], "sa": ["Sanskrit", "South Asia"], "ta": ["Tamil", "South Asia"], "bn": ["Bengali", "South Asia"], "gu": ["Gujarati", "South Asia"], "ur": ["Urdu", "South Asia"], "pa": ["Punjabi & Sikh", "South Asia"], "pali": ["Pali (early Buddhist)", "South Asia"], "tb": ["Tibetan", "South Asia"], "zh": ["Chinese", "East Asia"], "jp": ["Japanese", "East Asia"], "kr": ["Korean", "East Asia"], "vn": ["Vietnamese", "Southeast Asia"], "th": ["Thai", "Southeast Asia"], "ph": ["Filipino", "Southeast Asia"], "id": ["Indonesian", "Southeast Asia"], "my": ["Malay", "Southeast Asia"], "ar": ["Arabic", "Middle East"], "fa": ["Persian", "Middle East"], "tr": ["Turkish", "Middle East"], "he": ["Hebrew", "Middle East"], "yi": ["Yiddish", "Middle East"], "ku": ["Kurdish", "Middle East"], "af": ["Afghan", "Middle East"], "ane": ["Biblical", "Middle East"], "sw": ["Swahili", "Africa"], "yo": ["Yoruba", "Africa"], "ig": ["Igbo", "Africa"], "ak": ["Akan (Ghana)", "Africa"], "zu": ["Zulu & Southern African", "Africa"], "et": ["Ethiopian", "Africa"], "ha": ["Hausa", "Africa"], "eg": ["Egyptian", "Africa"], "so": ["Somali", "Africa"], "africa": ["African (various)", "Africa"], "fr": ["French", "Europe"], "es": ["Spanish", "Europe"], "pt": ["Portuguese", "Europe"], "it": ["Italian", "Europe"], "de": ["German", "Europe"], "ru": ["Russian", "Europe"], "pl": ["Polish", "Europe"], "nl": ["Dutch", "Europe"], "gr": ["Ancient Greek", "Europe"], "la": ["Latin", "Europe"], "se": ["Swedish", "Europe"], "dk": ["Danish", "Europe"], "fi": ["Finnish", "Europe"], "cz": ["Czech", "Europe"], "mx": ["Mexican", "Americas & Caribbean"], "br": ["Brazilian", "Americas & Caribbean"], "latam": ["Latin American", "Americas & Caribbean"], "na": ["Native American", "Americas & Caribbean"], "jm": ["Jamaican", "Americas & Caribbean"], "ht": ["Haitian", "Americas & Caribbean"], "au": ["Australian", "Oceania"], "nz": ["Māori", "Oceania"]}, "tags": {"gen": ["classic", "boomer", "genx", "millennial", "genz", "genalpha"], "faith": ["hindu", "buddhist", "christian", "islam", "jewish", "sikh", "jain", "taoist", "confucian", "zen", "sufi"], "theme": ["work", "money", "love", "friends", "family", "time", "wisdom", "humor", "patience", "courage", "resilience", "lead", "health", "food", "nature", "karma", "learning", "change", "honesty", "greed", "kindness", "luck", "success", "conflict", "words", "action", "unity", "self", "age", "death", "home", "gossip", "trust", "risk", "caution", "foolishness", "perspective", "justice", "power", "effort", "ambition", "fate"], "emotion": ["joy", "sadness", "anger", "fear", "hope", "calm", "regret", "envy", "motivation", "nostalgia", "grief", "loneliness", "anxiety", "gratitude", "pride", "surprise", "frustration", "affection", "embarrassment", "confidence"]}};
+const REG=META.reg, TAGS=META.tags;
+const KIND={I:'Idiom',P:'Proverb',S:'Slang',T:'Teaching'};
+const KINDS={I:'Idioms',P:'Proverbs',S:'Slang',T:'Teachings'};
+const NAME={classic:'Classic',boomer:'Boomer',genx:'Gen X',millennial:'Millennial',genz:'Gen Z',genalpha:'Gen Alpha',
+ hindu:'Hindu',buddhist:'Buddhist',christian:'Christian',islam:'Islamic',jewish:'Jewish',sikh:'Sikh',jain:'Jain',taoist:'Taoist',confucian:'Confucian',zen:'Zen',sufi:'Sufi',
+ work:'Work',money:'Money',love:'Love & romance',friends:'Friendship',family:'Family',time:'Time',wisdom:'Wisdom',humor:'Humour',patience:'Patience',courage:'Courage',resilience:'Resilience',lead:'Leadership',health:'Health',food:'Food',nature:'Nature',karma:'Karma',learning:'Learning',change:'Change',honesty:'Honesty',greed:'Greed',kindness:'Kindness',luck:'Luck',success:'Success',conflict:'Conflict',words:'Words & speech',action:'Action',unity:'Unity & teamwork',self:'Self & identity',age:'Age',death:'Death & loss',home:'Home',gossip:'Gossip & secrets',trust:'Trust',risk:'Risk',caution:'Caution',foolishness:'Foolishness',perspective:'Perspective',justice:'Justice',power:'Power',effort:'Effort',ambition:'Ambition',fate:'Fate',
+ joy:'Joy',sadness:'Sadness',anger:'Anger',fear:'Fear',hope:'Hope',calm:'Calm',regret:'Regret',envy:'Envy',motivation:'Motivated',nostalgia:'Nostalgia',grief:'Grief',loneliness:'Loneliness',anxiety:'Anxiety',gratitude:'Gratitude',pride:'Pride',surprise:'Surprise',frustration:'Frustration',affection:'Affection',embarrassment:'Embarrassment',confidence:'Confidence'};
+const GRP={k:'Type',gen:'Generation',faith:'Faith & tradition',theme:'Theme',emotion:'Emotion',r:'Region'};
+const T2G={};for(const g in TAGS)for(const t of TAGS[g])T2G[t]=g;
+const has=(o,t)=>o.G.has(t), any=(o,a)=>a.some(t=>o.G.has(t));
+const COLS=[
+ {id:'captions',n:'Instagram captions',d:'Short, confident and fun',f:o=>o.t.length<=60&&!any(o,['grief','death'])&&any(o,['genz','millennial','confidence','joy','self'])},
+ {id:'work',n:'Work & meetings',d:'Emails, stand-ups, slide decks',f:o=>any(o,['work','lead'])},
+ {id:'speech',n:'Speeches & toasts',d:'Weddings, farewells, award nights',f:o=>(o.k=='P'||o.k=='T')&&!has(o,'humor')&&any(o,['wisdom','success','friends','love','motivation','gratitude'])},
+ {id:'comfort',n:'Comfort & condolence',d:'Gentle words for hard times',f:o=>!has(o,'humor')&&(any(o,['grief','death','loneliness'])||(has(o,'sadness')&&!has(o,'love'))||(has(o,'hope')&&any(o,['resilience','calm'])&&(o.k=='P'||o.k=='T')))},
+ {id:'pep',n:'Pep talks',d:'Motivation for you or your team',f:o=>!has(o,'humor')&&any(o,['motivation','resilience','courage'])},
+ {id:'roast',n:'Comebacks & roasts',d:'Playful jabs and witty retorts',f:o=>has(o,'humor')&&any(o,['foolishness','conflict','pride','anger','honesty','words'])},
+ {id:'love',n:'Love notes',d:'Cards, anniversaries, texts',f:o=>any(o,['love','affection'])},
+ {id:'family',n:'Parenting & family',d:'For kids, parents, relatives',f:o=>has(o,'family')},
+ {id:'teach',n:'Teaching & students',d:'Classrooms, exams, mentoring',f:o=>has(o,'learning')},
+ {id:'friends',n:'Friendship',d:'For your people',f:o=>has(o,'friends')},
+ {id:'birthday',n:'Birthdays & getting older',d:'Cards and toasts with a wink',f:o=>has(o,'age')||(has(o,'joy')&&has(o,'time'))},
+ {id:'calm',n:'Calm down',d:'For stressful days',f:o=>has(o,'calm')&&!has(o,'humor')},
+ {id:'money',n:'Money talk',d:'Saving, spending, wealth',f:o=>has(o,'money')},
+ {id:'blessings',n:'Festivals & blessings',d:'Greetings with depth',f:o=>(o.k=='T'||any(o,['hindu','sikh','islam','christian','jewish','buddhist']))&&any(o,['hope','kindness','gratitude','joy','unity'])},
+ {id:'funny',n:'Just funny',d:'Puns, jokes and wry wisdom',f:o=>has(o,'humor')},
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let ALL=[],BY={},view='browse',shown=0,cur=[],rseed=Math.random();
+const PAGE=40;
+const fav=new Set(ls.get('sv.fav.v1',[]));
+const prefs=Object.assign({fmt:'t',fs:1,compact:false},ls.get('sv.prefs.v1',{}));
+const F={k:new Set,gen:new Set,faith:new Set,theme:new Set,emotion:new Set,r:new Set};
+let st={q:'',sort:'mix',col:''};
+const regName=o=>REG[o.r]?REG[o.r][0]:o.r;
+const origin=o=>o.s?o.s:`${regName(o)} ${KIND[o.k].toLowerCase()}`;
+const fmtText=(o,f)=>f=='tm'?`${o.t} — ${o.m}`:f=='to'?`“${o.t}” — ${origin(o)}`:f=='all'?`“${o.t}”\nMeaning: ${o.m}${o.x?`\nExample: ${o.x}`:''}\nOrigin: ${regName(o)}${o.s?`, ${o.s}`:''}`:o.t;
+const savePrefs=()=>ls.set('sv.prefs.v1',prefs), saveFav=()=>ls.set('sv.fav.v1',[...fav]);
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1600)}
+async function copy(text,label){
+ try{await navigator.clipboard.writeText(text)}catch(e){const a=document.createElement('textarea');a.value=text;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(_){}a.remove()}
+ toast('Copied: '+(label||text).slice(0,60));
+}
+const I={copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
+ star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>',
+ more:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>'};
+function card(o){
+ const gens=o.g.filter(t=>T2G[t]=='gen'&&t!='classic').map(t=>NAME[t]);
+ const fa=o.g.filter(t=>T2G[t]=='faith').map(t=>NAME[t]);
+ const meta=[regName(o),KIND[o.k],...gens,...fa].map(s=>`<span>${esc(s)}</span>`).join('');
+ const on=fav.has(o.id);
+ return `<article class="card" data-id="${o.id}"><button class="say" data-a="copy" title="Tap to copy">${esc(o.t)}</button><p class="mean">${esc(o.m)}</p><div class="meta">${meta}</div><div class="acts"><button data-a="copy" aria-label="Copy">${I.copy}Copy</button><button data-a="fav" class="${on?'on':''}" aria-label="${on?'Remove from saved':'Save'}" aria-pressed="${on}">${I.star}${on?'Saved':'Save'}</button><button data-a="info" aria-label="Details">${I.more}Details</button></div></article>`;
+}
+function matches(o,except){
+ for(const g in F){if(g===except||!F[g].size)continue;
+  if(g=='k'){if(!F.k.has(o.k))return false}
+  else if(g=='r'){if(!F.r.has(o.r))return false}
+  else{let ok=false;for(const t of F[g])if(o.G.has(t)){ok=true;break}if(!ok)return false}}
+ if(st.col){const c=COLS.find(c=>c.id==st.col);if(c&&!c.f(o))return false}
+ return true;
+}
+function toks(q){return q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}\p{N}' ]+/gu,' ').split(/\s+/).filter(Boolean)}
+function score(o,tk,ql){let s=0;const t=o.tl;if(ql&&t.includes(ql))s+=20;if(ql&&t.startsWith(ql))s+=10;for(const k of tk){if(t.includes(k))s+=4;else if(o.ml.includes(k))s+=2;else s+=0.5}return s}
+function compute(){
+ const tk=toks(st.q), ql=tk.join(' ');
+ let r=ALL.filter(o=>matches(o)&&tk.every(k=>o.h.includes(k)));
+ const s=st.sort=='mix'&&tk.length?'best':st.sort;
+ if(s=='best'&&tk.length){r.forEach(o=>o._s=score(o,tk,ql));r.sort((a,b)=>b._s-a._s||a.t.length-b.t.length)}
+ else if(s=='az')r.sort((a,b)=>a.t.localeCompare(b.t));
+ else if(s=='za')r.sort((a,b)=>b.t.localeCompare(a.t));
+ else if(s=='short')r.sort((a,b)=>a.t.length-b.t.length);
+ else if(s=='long')r.sort((a,b)=>b.t.length-a.t.length);
+ else if(s=='region')r.sort((a,b)=>regName(a).localeCompare(regName(b))||a.t.localeCompare(b.t));
+ else if(s=='rand'){const sd=rseed;r.sort((a,b)=>hash(a.id+sd)-hash(b.id+sd))}
+ else r.sort((a,b)=>a.mx-b.mx);
+ return r;
+}
+function render(){
+ cur=compute();shown=0;$('list').innerHTML='';more();
+ const n=cur.length;$('cnt').textContent=n?`${n.toLocaleString()} saying${n==1?'':'s'}`:'No matches';
+ if(!n)$('list').innerHTML=`<div class="empty" style="grid-column:1/-1"><b>Nothing found</b>Try fewer words or clear a filter.</div>`;
+ renderActive();renderQuick();snap();
+}
+function more(){const s=cur.slice(shown,shown+PAGE);$('list').insertAdjacentHTML('beforeend',s.map(card).join(''));shown+=s.length;$('moreB').hidden=shown>=cur.length;$('moreB').textContent=`Show more (${(cur.length-shown).toLocaleString()} left)`}
+const io=new IntersectionObserver(e=>{if(e[0].isIntersecting&&!$('moreB').hidden&&view=='browse')more()},{rootMargin:'600px'});
+io.observe($('moreB'));
+function renderQuick(){
+ const k=Object.keys(KINDS).map(x=>`<button class="chip" data-g="k" data-v="${x}" aria-pressed="${F.k.has(x)}">${KINDS[x]}</button>`).join('');
+ const g=TAGS.gen.map(x=>`<button class="chip" data-g="gen" data-v="${x}" aria-pressed="${F.gen.has(x)}">${NAME[x]}</button>`).join('');
+ const f=['hindu','buddhist','christian','islam','jewish','sikh'].map(x=>`<button class="chip" data-g="faith" data-v="${x}" aria-pressed="${F.faith.has(x)}">${NAME[x]}</button>`).join('');
+ $('quick').innerHTML=k+'<span class="sep"></span>'+g+'<span class="sep"></span>'+f;
+}
+function renderActive(){
+ const a=[];for(const g in F)for(const v of F[g])a.push(`<button class="chip x" aria-pressed="true" data-rm="${g}" data-v="${esc(v)}" aria-label="Remove ${esc(label(g,v))}">${esc(label(g,v))}</button>`);
+ if(st.col){const c=COLS.find(c=>c.id==st.col);a.unshift(`<button class="chip x" aria-pressed="true" data-rm="col" data-v="">${esc(c.n)}</button>`)}
+ if(a.length>1)a.push(`<button class="chip" data-rm="all" data-v="">Clear all</button>`);
+ $('active').innerHTML=a.join('');$('active').hidden=!a.length;
+ const n=Object.values(F).reduce((s,x)=>s+x.size,0)+(st.col?1:0);$('fN').textContent=n;$('fN').hidden=!n;
+}
+const label=(g,v)=>g=='k'?KINDS[v]:g=='r'?(REG[v]?REG[v][0]:v):NAME[v]||v;
+function toggle(g,v){F[g].has(v)?F[g].delete(v):F[g].add(v)}
+// filter sheet
+function counts(g){const c={};for(const o of ALL){if(!matches(o,g))continue;if(g=='k')c[o.k]=(c[o.k]||0)+1;else if(g=='r')c[o.r]=(c[o.r]||0)+1;else for(const t of o.g)if(T2G[t]==g)c[t]=(c[t]||0)+1}return c}
+function chipF(g,v,c){return `<button class="chip" data-g="${g}" data-v="${esc(v)}" aria-pressed="${F[g].has(v)}">${esc(label(g,v))} <i>${c||0}</i></button>`}
+function renderSheet(){
+ let h='';
+ const sec=(g,vals)=>{const c=counts(g);h+=`<h3>${GRP[g]}</h3><div class="wrapc">${vals.map(v=>chipF(g,v,c[v])).join('')}</div>`};
+ sec('k',Object.keys(KINDS));sec('gen',TAGS.gen);sec('emotion',TAGS.emotion);sec('theme',[...TAGS.theme].sort((a,b)=>NAME[a].localeCompare(NAME[b])));sec('faith',TAGS.faith);
+ const c=counts('r');const groups={};for(const code in REG){const gr=REG[code][1];(groups[gr]=groups[gr]||[]).push(code)}
+ h+=`<h3>${GRP.r}</h3>`;
+ for(const gr in groups){const codes=groups[gr].filter(x=>c[x]);if(!codes.length)continue;const allOn=codes.every(x=>F.r.has(x));
+  h+=`<div class="rg">${esc(gr)}<button data-grp="${esc(gr)}">${allOn?'Clear':'Select all'}</button></div><div class="wrapc">${codes.sort((a,b)=>REG[a][0].localeCompare(REG[b][0])).map(v=>chipF('r',v,c[v])).join('')}</div>`}
+ $('fBody').innerHTML=h;
+ const n=compute().length;$('fApply').textContent=`Show ${n.toLocaleString()} result${n==1?'':'s'}`;
+}
+$('fBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.grp){const gr=b.dataset.grp,codes=Object.keys(REG).filter(x=>REG[x][1]==gr);const c=counts('r');const live=codes.filter(x=>c[x]||F.r.has(x));const allOn=live.every(x=>F.r.has(x));live.forEach(x=>allOn?F.r.delete(x):F.r.add(x))}
+ else if(b.dataset.g)toggle(b.dataset.g,b.dataset.v);
+ const y=$('fBody').scrollTop;renderSheet();$('fBody').scrollTop=y;});
+$('openF').onclick=()=>{renderSheet();$('fd').showModal()};
+$('fApply').onclick=()=>{$('fd').close();go('browse');render()};
+$('fClear').onclick=()=>{for(const g in F)F[g].clear();st.col='';renderSheet()};
+$('fd').addEventListener('close',()=>render());
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+// quick + active chips
+$('quick').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;toggle(b.dataset.g,b.dataset.v);go('browse');render()});
+$('active').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;const g=b.dataset.rm;
+ if(g=='all'){for(const k in F)F[k].clear();st.col=''}else if(g=='col')st.col='';else F[g].delete(b.dataset.v);render()});
+// card actions (delegated)
+function onCard(e){const b=e.target.closest('[data-a],[data-open]');if(!b)return;
+ if(b.dataset.open){openD(BY[b.dataset.open]);return}
+ const o=BY[b.closest('[data-id]').dataset.id];const a=b.dataset.a;
+ if(a=='copy')copy(fmtText(o,prefs.fmt),o.t);
+ else if(a=='info')openD(o);
+ else if(a=='fav'){toggleFav(o);const on=fav.has(o.id);document.querySelectorAll(`[data-id="${o.id}"] [data-a=fav]`).forEach(x=>{x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);x.innerHTML=I.star+(on?'Saved':'Save')});if(view=='saved')renderSaved()}}
+['list','savedL','worldL'].forEach(id=>$(id).addEventListener('click',onCard));
+function toggleFav(o){fav.has(o.id)?fav.delete(o.id):fav.add(o.id);saveFav();toast(fav.has(o.id)?'Saved':'Removed from saved');if(dayO&&o.id==dayO.id)$('daySave').textContent=fav.has(o.id)?'Saved':'Save'}
+// detail
+function openD(o){
+ const tags=o.g.filter(t=>t!='classic').map(t=>`<button class="chip" data-g="${T2G[t]}" data-v="${t}">${esc(NAME[t])}</button>`).join('');
+ const sib=o.c?ALL.filter(x=>x.c==o.c&&x.id!=o.id):[];
+ $('ddT').textContent=`${regName(o)} ${KIND[o.k].toLowerCase()}`;
+ $('dBody').innerHTML=`<p class="dt">${esc(o.t)}</p><p class="dm">${esc(o.m)}</p>${o.x?`<p class="dx">${esc(o.x)}</p>`:''}<p class="ds">Origin: ${esc(regName(o))}${o.s?` · ${esc(o.s)}`:''}</p>
+ <div class="cg"><button data-f="t">Copy saying</button><button data-f="tm">Copy with meaning</button><button data-f="to">Copy with origin</button><button data-f="all">Copy everything</button></div>
+ <div class="row" style="margin-bottom:6px">${navigator.share?'<button class="btn2" data-share>Share</button>':''}<button class="btn2" data-fav>${fav.has(o.id)?'Saved':'Save'}</button><button class="btn2" data-reg="${o.r}">More ${esc(regName(o))}</button></div>
+ <div class="chips" style="flex-wrap:wrap">${tags}</div>
+ ${sib.length?`<div class="sib"><h3>Same idea elsewhere</h3>${sib.map(x=>`<button data-sib="${x.id}"><b>${esc(x.t)}</b><small>${esc(regName(x))} ${KIND[x.k].toLowerCase()}</small></button>`).join('')}</div>`:''}`;
+ $('dBody').dataset.id=o.id;
+ if(!$('dd').open)$('dd').showModal();$('dBody').scrollTop=0;
+}
+$('dBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const o=BY[$('dBody').dataset.id];
+ if(b.dataset.f)copy(fmtText(o,b.dataset.f),o.t);
+ else if(b.dataset.sib)openD(BY[b.dataset.sib]);
+ else if('share' in b.dataset){navigator.share({text:fmtText(o,'to')}).catch(()=>{})}
+ else if('fav' in b.dataset){toggleFav(o);b.textContent=fav.has(o.id)?'Saved':'Save';render()}
+ else if(b.dataset.reg){for(const g in F)F[g].clear();st.col='';F.r.add(b.dataset.reg);$('dd').close();go('browse');render();$('bar').scrollIntoView()}
+ else if(b.dataset.g){for(const g in F)F[g].clear();st.col='';F[b.dataset.g].add(b.dataset.v);$('dd').close();go('browse');render();$('bar').scrollIntoView()}});
+// saying of the day
+let dayO=null,dayPool=[],dayI=0;
+function today(){const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`}
+function showDay(o){dayO=o;$('dayT').textContent=o.t;$('dayM').textContent=o.m;$('dayO').textContent=`${regName(o)} ${KIND[o.k].toLowerCase()}${o.s?' · '+o.s:''}`;$('daySave').textContent=fav.has(o.id)?'Saved':'Save'}
+$('dayT').onclick=$('dayCopy').onclick=()=>dayO&&copy(fmtText(dayO,prefs.fmt),dayO.t);
+$('daySave').onclick=()=>dayO&&(toggleFav(dayO),render());
+$('dayNext').onclick=()=>{if(!dayPool.length)return;dayI=(dayI+1+Math.floor(Math.random()*50))%dayPool.length;showDay(dayPool[dayI])};
+// moods, uses, world, saved
+function tile(cls,attr,b,s,em){return `<button class="tile ${cls}" ${attr}><b>${esc(b)}</b><span>${esc(s)}</span>${em?`<em>${esc(em)}</em>`:''}</button>`}
+function renderMoods(){const c={};ALL.forEach(o=>o.g.forEach(t=>{if(T2G[t]=='emotion')c[t]=(c[t]||0)+1}));
+ $('moodT').innerHTML=TAGS.emotion.map((t,i)=>{const ex=ALL.find(o=>o.G.has(t)&&o.t.length<48&&hash(o.id+today())%7==0)||ALL.find(o=>o.G.has(t));return tile(i%5==0?'hot':'',`data-mood="${t}"`,NAME[t],`${c[t]||0} sayings`,ex?`“${ex.t}”`:'')}).join('')}
+$('moodT').onclick=e=>{const b=e.target.closest('[data-mood]');if(!b)return;for(const g in F)F[g].clear();st.col='';F.emotion.add(b.dataset.mood);go('browse');render();$('bar').scrollIntoView()};
+function renderUses(){$('useT').innerHTML=COLS.map((c,i)=>tile(i%4==0?'hot':'',`data-col="${c.id}"`,c.n,c.d,`${ALL.filter(c.f).length} sayings`)).join('')}
+$('useT').onclick=e=>{const b=e.target.closest('[data-col]');if(!b)return;for(const g in F)F[g].clear();st.col=b.dataset.col;st.sort='mix';$('sort').value='mix';go('browse');render();$('bar').scrollIntoView()};
+function renderWorld(){const m={};ALL.forEach(o=>{if(o.c)(m[o.c]=m[o.c]||[]).push(o)});
+ const gs=Object.values(m).filter(a=>new Set(a.map(o=>o.r)).size>1).sort((a,b)=>b.length-a.length);
+ $('worldL').innerHTML=gs.map(a=>{const head=(a.find(o=>o.r=='en'||o.r=='uk'||o.r=='us')||a[0]).m;
+  return `<article class="wc"><h3>${esc(head)}</h3><ul>${a.map(o=>`<li><button data-open="${o.id}"><q>${esc(o.t)}</q><small>${esc(regName(o))}</small></button></li>`).join('')}</ul></article>`}).join('')}
+function renderSaved(){const a=ALL.filter(o=>fav.has(o.id));$('savedL').innerHTML=a.length?a.map(card).join(''):`<div class="empty" style="grid-column:1/-1"><b>Nothing saved yet</b>Tap Save on any saying to keep it here.</div>`;$('copyAll').disabled=!a.length}
+$('copyAll').onclick=()=>{const a=ALL.filter(o=>fav.has(o.id));if(a.length)copy(a.map(o=>fmtText(o,prefs.fmt=='t'?'tm':prefs.fmt)).join('\n\n'),`${a.length} saved sayings`)};
+let clearArm=0;$('clearAll').onclick=()=>{if(!fav.size)return;if(Date.now()-clearArm>3000){clearArm=Date.now();$('clearAll').textContent='Tap again to clear';setTimeout(()=>$('clearAll').textContent='Clear list',3000);return}fav.clear();saveFav();renderSaved();render();$('clearAll').textContent='Clear list';toast('Saved list cleared')};
+// quiz
+let qk='all',qs={n:0,ok:0,streak:0},qo=null;
+function renderQK(){$('quizK').innerHTML=[['all','Everything'],['S','Slang'],['I','Idioms'],['P','Proverbs'],['T','Teachings']].map(([k,n])=>`<button class="chip" data-qk="${k}" aria-pressed="${qk==k}">${n}</button>`).join('')}
+$('quizK').onclick=e=>{const b=e.target.closest('[data-qk]');if(!b)return;qk=b.dataset.qk;renderQK();newQ()};
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function newQ(){$('quizBox').dataset.done='';const pool=ALL.filter(o=>qk=='all'||o.k==qk);qo=pick(pool);const opts=new Set([qo.m]);let guard=0;while(opts.size<4&&guard++<200){const x=pick(pool);if(x.c&&x.c==qo.c)continue;opts.add(x.m)}
+ const arr=[...opts].sort(()=>Math.random()-.5);
+ $('quizBox').innerHTML=`<p class="qo">${esc(regName(qo))} ${KIND[qo.k].toLowerCase()}</p><p class="qt">${esc(qo.t)}</p><div class="opts">${arr.map(m=>`<button class="opt" data-m="${esc(m)}">${esc(m)}</button>`).join('')}</div><div id="qr"></div><div class="score"><span>Score <b>${qs.ok}/${qs.n}</b></span><span>Streak <b>${qs.streak}</b></span></div>`}
+$('quizBox').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.next){newQ();return}if(b.dataset.det){openD(qo);return}
+ if(!b.dataset.m||$('quizBox').dataset.done==qo.id)return;$('quizBox').dataset.done=qo.id;
+ const right=b.dataset.m===qo.m;qs.n++;if(right){qs.ok++;qs.streak++}else qs.streak=0;
+ $('quizBox').querySelectorAll('.opt').forEach(x=>{if(x.dataset.m===qo.m)x.classList.add('ok');else if(x===b)x.classList.add('no');x.disabled=true});
+ $('qr').innerHTML=`<p style="margin:14px 0 6px;font-weight:700;color:var(${right?'--ok':'--bad'})">${right?pick(['Nailed it.','Correct!','Spot on.','You know your stuff.']):pick(['Not quite.','Close, but no.','Good guess, though.'])}</p>${qo.x?`<p class="dx">${esc(qo.x)}</p>`:''}<div class="row"><button class="btn2 pri" data-next="1">Next saying</button><button class="btn2" data-det="1">Details & copy</button></div>`;
+ $('quizBox').querySelector('.score').innerHTML=`<span>Score <b>${qs.ok}/${qs.n}</b></span><span>Streak <b>${qs.streak}</b></span>`};
+// views
+const VIEWS=['browse','moods','uses','world','saved','quiz'];
+function go(v,push=true){if(!VIEWS.includes(v))v='browse';view=v;VIEWS.forEach(x=>$('v-'+x).hidden=x!=v);
+ document.querySelectorAll('#nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')=='#'+v?'page':'false'));
+ const na=document.querySelector('#nav a[aria-current=page]');if(na){const n=$('nav');n.scrollLeft=na.offsetLeft-n.clientWidth/2+na.offsetWidth/2}
+ $('bar').hidden=v!='browse';$('day').hidden=v!='browse';
+ if(push&&location.hash!='#'+v)history.replaceState(null,'','#'+v);
+ if(!ALL.length)return;
+ if(v=='moods')renderMoods();if(v=='uses')renderUses();if(v=='world')renderWorld();if(v=='saved')renderSaved();if(v=='quiz'){renderQK();if(!qo)newQ()}snap()}
+addEventListener('hashchange',()=>go(location.hash.slice(1),false));
+// controls
+let qt;$('q').addEventListener('input',e=>{st.q=e.target.value;clearTimeout(qt);qt=setTimeout(render,120)});
+$('sort').onchange=e=>{st.sort=e.target.value;rseed=Math.random();render()};
+$('fmt').onchange=e=>{prefs.fmt=e.target.value;savePrefs();toast('Tap now copies: '+e.target.selectedOptions[0].text)};
+$('compact').onclick=()=>{prefs.compact=!prefs.compact;savePrefs();applyPrefs()};
+$('aa').onclick=()=>{const s=[1,1.15,1.3,.9];prefs.fs=s[(s.indexOf(prefs.fs)+1)%s.length];savePrefs();applyPrefs();toast('Text size '+Math.round(prefs.fs*100)+'%')};
+$('rand').onclick=()=>{const a=cur.length?cur:ALL;if(a.length)openD(pick(a))};
+addEventListener('keydown',e=>{if(e.key=='/'&&document.activeElement.tagName!='INPUT'){e.preventDefault();go('browse');$('q').focus()}});
+function applyPrefs(){document.documentElement.style.setProperty('--fs',prefs.fs);$('main').classList.toggle('compact',prefs.compact);$('compact').setAttribute('aria-pressed',prefs.compact);$('compact').textContent=prefs.compact?'Full cards':'Compact';$('fmt').value=prefs.fmt}
+// export + hot reload
+addEventListener('claude:export',e=>e.detail.setRows('#list',cur.map(o=>({Saying:o.t,Meaning:o.m,Type:KIND[o.k],Origin:regName(o),Source:o.s||'',Example:o.x||'',Tags:o.g.map(t=>NAME[t]).join(', '),Saved:fav.has(o.id)?'Yes':''}))));
+function snap(){window.claude?.hot?.snapshot?.(()=>({q:st.q,sort:st.sort,col:st.col,view,F:Object.fromEntries(Object.entries(F).map(([k,v])=>[k,[...v]]))}))}
+function restore(d){if(!d||typeof d!='object')return;st.q=d.q||'';st.sort=d.sort||'mix';st.col=d.col||'';if(d.F)for(const k in F)(d.F[k]||[]).forEach(v=>F[k].add(v));$('q').value=st.q;$('sort').value=st.sort;if(d.view)view=d.view}
+async function load(){
+ const res=await fetch('phrases.json');let txt='';
+ if(res.body&&res.body.getReader){const rd=res.body.getReader(),dec=new TextDecoder();let got=0;for(;;){const {done,value}=await rd.read();if(done)break;got+=value.length;txt+=dec.decode(value,{stream:true});$('tally').textContent=`Loading… ${Math.round(got/1024)} KB`}txt+=dec.decode()}else txt=await res.text();
+ return JSON.parse(txt);
+}
+async function start(d){
+ applyPrefs();restore(d);go(location.hash.slice(1)||view||'browse',false);
+ try{ALL=await load()}catch(e){$('tally').textContent='Could not load the sayings. Reload to try again.';$('dayT').textContent='The vault is stuck.';return}
+ ALL.forEach((o,i)=>{o.G=new Set(o.g);o.tl=o.t.toLowerCase();o.ml=o.m.toLowerCase();o.mx=hash(o.id+'v1');BY[o.id]=o;
+  o.h=(o.t+' '+o.m+' '+(o.x||'')+' '+(o.s||'')+' '+regName(o)+' '+KIND[o.k]+' '+o.g.map(t=>NAME[t]).join(' ')).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')});
+ const cultures=new Set(ALL.map(o=>o.r)).size;
+ $('tally').textContent=`${ALL.length.toLocaleString()} sayings from ${cultures} cultures, all in English`;
+ dayPool=ALL.filter(o=>(o.k=='P'||o.k=='T')&&o.t.length<110&&!o.G.has('humor')).sort((a,b)=>a.mx-b.mx);dayI=hash(today())%dayPool.length;showDay(dayPool[dayI]);
+ render();go(view,false);
+}
+start({});
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+let dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('inst').hidden=false});
+$('inst').onclick=async()=>{if(!dp)return;dp.prompt();await dp.userChoice.catch(()=>{});dp=null;$('inst').hidden=true};
+addEventListener('appinstalled',()=>{$('inst').hidden=true;toast('Installed! Find Sayings vault on your home screen.')});
+}
+</script>
+</body>
+</html>

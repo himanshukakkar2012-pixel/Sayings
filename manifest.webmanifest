@@ -1,0 +1,14 @@
+{
+  "name": "Sayings vault",
+  "short_name": "Sayings",
+  "description": "1,500+ idioms, proverbs, slang and sayings from around the world, all in English. Search, filter and copy with one tap.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffb81c",
+  "theme_color": "#ffb81c",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
